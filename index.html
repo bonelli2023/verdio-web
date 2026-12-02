@@ -77,6 +77,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
 .spacer{flex:1}
 .navl{font:600 .9rem var(--body);color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:10px;white-space:nowrap}
 .navl:hover{background:var(--surface)}
+@media (max-width:560px){.navl[href='#confianza']{display:none}}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:var(--muted);font:600 .82rem var(--mono);padding:7px 11px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -217,10 +218,37 @@ summary{cursor:pointer;font-weight:700;font-size:1.05rem}
 details p{margin-top:10px;color:var(--muted);max-width:65ch}
 footer{padding-block:36px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
 footer .wrap{display:grid;gap:8px}
+
+/* trust */
+.tstrip{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;padding:0;list-style:none;font:600 .9rem var(--body);color:var(--ink)}
+.tstrip li{display:flex;align-items:center;gap:7px}
+.tstrip li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font:800 .75rem var(--body);flex:none}
+.perms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.perm{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start}
+.perm .ic{font-size:1.7rem;line-height:1}
+.perm p{color:var(--muted);font-size:.96rem}
+.perm .no{color:var(--ink);font-size:.92rem;border-top:1px dashed var(--line);padding-top:10px}
+.perm .no b{color:var(--stop)}
+@media (max-width:860px){.perms{grid-template-columns:1fr}}
+.never{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin:0;padding:0;list-style:none;max-width:860px}
+.never li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.never li::before{content:"✕";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--stop) 18%,transparent);color:var(--stop);font:800 .8rem var(--body);margin-top:1px}
+@media (max-width:620px){.never{grid-template-columns:1fr}}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.tbox{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg);display:grid;gap:12px;align-content:start}
+.tbox ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--muted)}
+.tbox ul b{color:var(--ink)}
+.warnpic{border-radius:14px;background:var(--card-bg);color:var(--card-ink);padding:16px 18px;font-size:.92rem;display:grid;gap:8px}
+.warnpic .wt{font-weight:700}
+.warnpic .wb{display:flex;justify-content:flex-end;gap:18px;font:700 .85rem var(--body);color:var(--home)}
+@media (max-width:820px){.tgrid{grid-template-columns:1fr}}
+.story2{display:grid;gap:16px;max-width:760px;margin-top:28px}
+.story2 p{color:var(--muted);font-size:1.05rem}
+.story2 p b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>try{var u=navigator.userAgent;if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios')}catch(e){}</script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Verdio", "alternateName": "Verdio Driver", "url": "https://verdiodriver.com/", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Gig driver offer calculator", "operatingSystem": "Android", "inLanguage": ["es", "en"], "image": "https://verdiodriver.com/media/verdio-og.jpg", "description": "Lee las ofertas de DoorDash, Uber Eats, UberX y Lyft y muestra en un segundo si valen la pena: neto real, dólares por milla y por hora, contando el regreso. Semáforo verde, amarillo o rojo, brújula, millas y gastos para los impuestos.", "featureList": ["Semáforo de ofertas", "Neto real contando el regreso", "Precio mínimo para que valga", "Modo regreso y modo casa", "Contador de millas", "Gastos, ganancias e informe de impuestos"], "offers": [{"@type": "Offer", "name": "Prueba gratis 14 días", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Mensual", "price": "6.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Anual", "price": "59.99", "priceCurrency": "USD"}], "publisher": {"@type": "Organization", "name": "Verdio", "url": "https://verdiodriver.com/", "email": "hola@verdiodriver.com", "logo": "https://verdiodriver.com/favicon.svg"}}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Verdio en 26 segundos", "description": "Cómo Verdio evalúa una oferta de DoorDash, Uber Eats, UberX o Lyft y muestra el neto real.", "thumbnailUrl": "https://verdiodriver.com/media/verdio-promo-poster-es.jpg", "contentUrl": "https://verdiodriver.com/media/verdio-promo-es.mp4", "uploadDate": "2026-11-02", "duration": "PT26S", "inLanguage": "es"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Verdio acepta ofertas por mí?", "acceptedAnswer": {"@type": "Answer", "text": "No. Verdio solo lee la oferta y te muestra el resultado. La decisión y el botón de aceptar siempre son tuyos."}}, {"@type": "Question", "name": "¿Necesita mi usuario o contraseña de DoorDash o Uber?", "acceptedAnswer": {"@type": "Answer", "text": "No. Verdio no entra a tus cuentas. Lee lo que aparece en tu pantalla, igual que lo harías tú."}}, {"@type": "Question", "name": "¿Funciona en iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Por ahora solo en Android."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Los primeros 14 días son gratis. Después, $6.99 al mes o $59.99 al año."}}, {"@type": "Question", "name": "¿Qué pasa cuando terminan los 14 días?", "acceptedAnswer": {"@type": "Answer", "text": "Verdio deja de leer ofertas hasta que pongas tu código. Tus ajustes, millas e historial se quedan guardados."}}, {"@type": "Question", "name": "¿Puedo usar mi código en otro teléfono?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cada código va unido a un teléfono. Si cambias de teléfono, escríbenos con tu nuevo ID y te mandamos un código nuevo por el tiempo que te quede."}}, {"@type": "Question", "name": "¿Por qué no está en la Play Store?", "acceptedAnswer": {"@type": "Answer", "text": "Por ahora la ofrecemos directo desde esta página. Así el precio es más bajo. Estamos preparando la versión para la Play Store."}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Verdio", "alternateName": "Verdio Driver", "url": "https://verdiodriver.com/", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Gig driver offer calculator", "operatingSystem": "Android", "inLanguage": ["es", "en"], "image": "https://verdiodriver.com/media/verdio-og.jpg", "description": "Lee las ofertas de DoorDash, Uber Eats, UberX y Lyft y muestra en un segundo si valen la pena: neto real, dólares por milla y por hora, contando el regreso. Semáforo verde, amarillo o rojo, brújula, millas y gastos para los impuestos.", "featureList": ["Semáforo de ofertas", "Neto real contando el regreso", "Precio mínimo para que valga", "Modo regreso y modo casa", "Contador de millas", "Gastos, ganancias e informe de impuestos"], "offers": [{"@type": "Offer", "name": "Prueba gratis 14 días", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Mensual", "price": "6.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Anual", "price": "59.99", "priceCurrency": "USD"}], "publisher": {"@type": "Organization", "name": "Verdio", "url": "https://verdiodriver.com/", "email": "hola@verdiodriver.com", "logo": "https://verdiodriver.com/favicon.svg"}}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Verdio en 26 segundos", "description": "Cómo Verdio evalúa una oferta de DoorDash, Uber Eats, UberX o Lyft y muestra el neto real.", "thumbnailUrl": "https://verdiodriver.com/media/verdio-promo-poster-es.jpg", "contentUrl": "https://verdiodriver.com/media/verdio-promo-es.mp4", "uploadDate": "2026-11-02", "duration": "PT26S", "inLanguage": "es"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Verdio acepta ofertas por mí?", "acceptedAnswer": {"@type": "Answer", "text": "No. Verdio solo lee la oferta y te muestra el resultado. La decisión y el botón de aceptar siempre son tuyos."}}, {"@type": "Question", "name": "¿Necesita mi usuario o contraseña de DoorDash o Uber?", "acceptedAnswer": {"@type": "Answer", "text": "No. Verdio no entra a tus cuentas. Lee lo que aparece en tu pantalla, igual que lo harías tú."}}, {"@type": "Question", "name": "¿Funciona en iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Por ahora solo en Android."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Los primeros 14 días son gratis. Después, $6.99 al mes o $59.99 al año."}}, {"@type": "Question", "name": "¿Qué pasa cuando terminan los 14 días?", "acceptedAnswer": {"@type": "Answer", "text": "Verdio deja de leer ofertas hasta que pongas tu código. Tus ajustes, millas e historial se quedan guardados."}}, {"@type": "Question", "name": "¿Puedo usar mi código en otro teléfono?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cada código va unido a un teléfono. Si cambias de teléfono, escríbenos con tu nuevo ID y te mandamos un código nuevo por el tiempo que te quede."}}, {"@type": "Question", "name": "¿Por qué no está en la Play Store?", "acceptedAnswer": {"@type": "Answer", "text": "Ya está en la prueba cerrada de Google Play, el paso que Google exige antes de publicarla para todos. Mientras tanto se puede bajar desde esta página."}}, {"@type": "Question", "name": "Android dice que el archivo puede ser dañino. ¿Lo es?", "acceptedAnswer": {"@type": "Answer", "text": "No. Android muestra ese aviso con cualquier app que no viene de la Play Store. Verdio no pide contraseñas, no toca botones y no envía tus datos a ningún servidor."}}, {"@type": "Question", "name": "¿Puedo quitarle los permisos o borrarla?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, cuando quieras. En Ajustes → Accesibilidad la apagas con un toque, y si la desinstalas Android borra lo que guardó en tu teléfono."}}]}]</script>
 </head>
 <body>
 
@@ -229,6 +257,7 @@ footer .wrap{display:grid;gap:8px}
   <div class="wrap bar">
     <a class="logo" href="#top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Verdio</a>
     <span class="spacer"></span>
+    <a class="navl" href="#confianza"><span data-l="es">🛡️ ¿Es segura?</span><span data-l="en">🛡️ Is it safe?</span></a>
     <a class="navl" href="manual.html"><span data-l="es">📖 Manual</span><span data-l="en">📖 Guide</span></a>
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button id="bES" type="button" data-set="es">ES</button>
@@ -264,6 +293,8 @@ footer .wrap{display:grid;gap:8px}
         <a href="#como" data-l="es">Cómo funciona</a><a href="#como" data-l="en">How it works</a>
         <a class="btn ghost" href="manual.html"><span data-l="es">📖 Manual de uso</span><span data-l="en">📖 User guide</span></a>
       </div>
+      <ul class="tstrip" data-l="es"><li>No pide tu contraseña</li><li>No toca botones ni acepta por ti</li><li>Tus datos se quedan en tu teléfono</li><li>14 días gratis, sin tarjeta</li></ul>
+      <ul class="tstrip" data-l="en"><li>Never asks for your password</li><li>Never taps buttons or accepts for you</li><li>Your data stays on your phone</li><li>14 days free, no card</li></ul>
       <div class="apps">
         <span class="chip">DoorDash</span><span class="chip">Uber Eats</span><span class="chip">UberX</span>
         <span class="chip">Lyft</span>
@@ -385,12 +416,107 @@ footer .wrap{display:grid;gap:8px}
   </section>
 
   <section>
-    <div class="wrap story">
-      <span class="pin">Orlando, FL</span>
-      <div>
-        <blockquote><span data-l="es">“La hice porque necesitaba saber, oferta por oferta, cuánto me quedaba de verdad.”</span><span data-l="en">“I built it because I needed to know, offer by offer, what I was really keeping.”</span></blockquote>
-        <p class="who" data-l="es">Verdio nació en la calle. Su creador reparte con DoorDash y Uber Eats y hace viajes con UberX en Orlando, y la prueba cada día en sus propios turnos.</p>
-        <p class="who" data-l="en">Verdio was born on the road. Its creator delivers with DoorDash and Uber Eats and drives UberX in Orlando, and tests it every day on his own shifts.</p>
+    <div class="wrap">
+      <div class="story">
+        <span class="pin">Orlando, FL</span>
+        <div>
+          <blockquote><span data-l="es">“La hice porque necesitaba saber, oferta por oferta, cuánto me quedaba de verdad.”</span><span data-l="en">“I built it because I needed to know, offer by offer, what I was really keeping.”</span></blockquote>
+          <p class="who" data-l="es">— El creador de Verdio, repartidor y chofer en Orlando</p>
+          <p class="who" data-l="en">— Verdio's creator, delivery and rideshare driver in Orlando</p>
+        </div>
+      </div>
+      <div class="story2">
+        <p data-l="es">Reparto con <b>DoorDash y Uber Eats</b> y hago viajes con <b>UberX y Lyft</b>. Como tú, aceptaba ofertas que parecían buenas y terminaba a <b>12 o 15 millas de mi zona</b>, manejando de regreso sin que nadie me pagara esas millas. Una noche un viaje largo a Kissimmee me costó un galón de gasolina y casi no me dejó nada.</p>
+        <p data-l="en">I deliver with <b>DoorDash and Uber Eats</b> and drive <b>UberX and Lyft</b>. Like you, I took offers that looked good and ended up <b>12 or 15 miles from my zone</b>, driving back on miles nobody paid me for. One night a long trip to Kissimmee cost me a gallon of gas and left me almost nothing.</p>
+        <p data-l="es">Entonces hice Verdio para mí. Hoy la llevo encendida <b>en cada turno</b>: me dice en un segundo si la oferta vale mi tiempo, me avisa cuando una me aleja de casa y cuenta mis millas para los impuestos sin que yo haga nada. Cada error que encuentro en la calle lo corregimos en la siguiente versión.</p>
+        <p data-l="en">So I built Verdio for myself. Today it's on <b>every shift I drive</b>: it tells me in one second whether an offer is worth my time, warns me when one takes me away from home, and counts my miles for taxes without me lifting a finger. Every mistake I find on the road gets fixed in the next version.</p>
+        <p data-l="es">No soy una empresa grande. Soy un chofer que quiere que otros choferes <b>ganen más en menos tiempo</b>. Si tienes una duda, me escribes por WhatsApp y te contesto yo.</p>
+        <p data-l="en">I'm not a big company. I'm a driver who wants other drivers to <b>earn more in less time</b>. If you have a question, message me on WhatsApp and I'll answer myself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="confianza">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow" data-l="es">¿Es segura?</p><p class="eyebrow" data-l="en">Is it safe?</p>
+        <h2><span data-l="es">Antes de instalarla, mira exactamente qué hace.</span><span data-l="en">Before you install it, see exactly what it does.</span></h2>
+        <p data-l="es">Desconfiar de una app que lee tu pantalla es lo correcto. Por eso aquí está todo, sin letra chica: qué permisos pide, para qué los usa y lo que nunca hace.</p>
+        <p data-l="en">Being careful with an app that reads your screen is the right call. So here it all is, no fine print: what permissions it asks for, what it uses them for, and what it never does.</p>
+      </div>
+
+      <div class="perms">
+        <div class="perm"><span class="ic" aria-hidden="true">👁️</span>
+          <h3><span data-l="es">Accesibilidad</span><span data-l="en">Accessibility</span></h3>
+          <p data-l="es">Para <b>leer la oferta</b> que te muestra DoorDash, Uber o Lyft: pago, millas, minutos y la zona de entrega. Solo mira esas apps de trabajo. La lectura se hace <b>dentro de tu teléfono</b>.</p>
+          <p data-l="en">To <b>read the offer</b> DoorDash, Uber or Lyft shows you: pay, miles, minutes and the drop-off area. It only looks at those work apps. The reading happens <b>inside your phone</b>.</p>
+          <p class="no" data-l="es"><b>No</b> toca botones, <b>no</b> acepta ni rechaza ofertas, <b>no</b> lee tus mensajes ni otras apps.</p>
+          <p class="no" data-l="en">It does <b>not</b> tap buttons, does <b>not</b> accept or decline offers, does <b>not</b> read your messages or other apps.</p></div>
+        <div class="perm"><span class="ic" aria-hidden="true">📍</span>
+          <h3><span data-l="es">Ubicación</span><span data-l="en">Location</span></h3>
+          <p data-l="es">Para saber <b>a qué distancia quedas de tu zona y de tu casa</b>, calcular el regreso, mostrar la brújula y <b>contar tus millas</b> para los impuestos, también con la pantalla apagada.</p>
+          <p data-l="en">To know <b>how far you'll end up from your zone and home</b>, work out the drive back, show the compass and <b>count your miles</b> for taxes, even with the screen off.</p>
+          <p class="no" data-l="es">Tus viajes se guardan <b>en tu teléfono</b>. <b>No</b> los mandamos a ningún lado.</p>
+          <p class="no" data-l="en">Your trips are saved <b>on your phone</b>. We do <b>not</b> send them anywhere.</p></div>
+        <div class="perm"><span class="ic" aria-hidden="true">🌐</span>
+          <h3><span data-l="es">Internet</span><span data-l="en">Internet</span></h3>
+          <p data-l="es">Solo para <b>ubicar en el mapa</b> la dirección de la oferta (con el buscador de direcciones que ya trae Android), consultar la <b>hora real</b> para los días de prueba y bajar <b>mapas de parqueos</b>.</p>
+          <p data-l="en">Only to <b>place the offer's address on the map</b> (with Android's built-in address lookup), check the <b>real time</b> for the trial days and download <b>parking maps</b>.</p>
+          <p class="no" data-l="es"><b>No</b> tenemos servidor propio: tus ganancias, gastos e historial <b>nunca</b> salen de tu teléfono.</p>
+          <p class="no" data-l="en">We have <b>no</b> server of our own: your earnings, expenses and history <b>never</b> leave your phone.</p></div>
+      </div>
+
+      <div class="head" style="margin-top:48px;margin-bottom:20px"><h3><span data-l="es">Lo que Verdio nunca hace</span><span data-l="en">What Verdio never does</span></h3></div>
+      <ul class="never" data-l="es">
+        <li>Pedirte el usuario o la contraseña de DoorDash, Uber o Lyft</li>
+        <li>Entrar a tus cuentas de trabajo</li>
+        <li>Tocar botones o aceptar ofertas por ti</li>
+        <li>Leer tus mensajes, fotos o contraseñas</li>
+        <li>Pedirte cuenta, correo o registro para usarla</li>
+        <li>Mostrar publicidad ni vender tus datos</li>
+        <li>Pedir tarjeta para los 14 días gratis</li>
+        <li>Cobrarte solo: pagas tú, solo si te sirve</li>
+      </ul>
+      <ul class="never" data-l="en">
+        <li>Ask for your DoorDash, Uber or Lyft login or password</li>
+        <li>Log into your work accounts</li>
+        <li>Tap buttons or accept offers for you</li>
+        <li>Read your messages, photos or passwords</li>
+        <li>Ask you to create an account, email or sign-up</li>
+        <li>Show ads or sell your data</li>
+        <li>Ask for a card for the 14 free days</li>
+        <li>Charge you on its own: you pay only if it works for you</li>
+      </ul>
+
+      <div class="tgrid" style="margin-top:48px">
+        <div class="tbox">
+          <h3><span data-l="es">¿Por qué Android me da un aviso al instalarla?</span><span data-l="en">Why does Android warn me when I install it?</span></h3>
+          <p data-l="es">Porque todavía no está en la Play Store pública. Android avisa con <b>cualquier</b> app que se baja de una página web, sea buena o mala. El aviso no significa que tenga virus: significa que Android no sabe de dónde viene.</p>
+          <p data-l="en">Because it isn't on the public Play Store yet. Android warns about <b>any</b> app downloaded from a website, good or bad. The warning doesn't mean it has a virus: it means Android doesn't know where it came from.</p>
+          <div class="warnpic" aria-hidden="true">
+            <span class="wt" data-l="es">Este tipo de archivo puede dañar tu dispositivo…</span><span class="wt" data-l="en">This type of file can harm your device…</span>
+            <span class="wb"><span data-l="es">Cancelar</span><span data-l="en">Cancel</span><span data-l="es">Descargar de todas formas</span><span data-l="en">Download anyway</span></span>
+          </div>
+          <p data-l="es">Ya estamos en la <b>prueba cerrada de Google Play</b> (allí se llama Verdio, del desarrollador Verdio Driver). Cuando pase a la tienda pública, el aviso desaparece. Si prefieres esperar e instalarla desde Google Play, <a href="#probadores">anótate como probador</a>.</p>
+          <p data-l="en">We're already in <b>Google Play's closed test</b> (listed as Verdio, by developer Verdio Driver). Once it reaches the public store, the warning goes away. If you'd rather install it from Google Play, <a href="#probadores">sign up as a tester</a>.</p>
+        </div>
+        <div class="tbox">
+          <h3><span data-l="es">Compruébalo tú mismo</span><span data-l="en">Check it yourself</span></h3>
+          <ul data-l="es">
+            <li><b>Mira sus permisos:</b> en Ajustes → Apps → Verdio → Permisos ves exactamente lo que pidió. No hay más.</li>
+            <li><b>Apágala cuando quieras:</b> en Ajustes → Accesibilidad → Verdio la desactivas con un toque, y deja de leer al instante.</li>
+            <li><b>Bórrala sin compromiso:</b> si la desinstalas, Android borra lo que guardó en tu teléfono. Nosotros no tenemos ninguna copia de tus datos.</li>
+            <li><b>Pregúntanos:</b> escríbenos por <a href="https://wa.me/14079010228?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20la%20seguridad%20de%20Verdio" target="_blank" rel="noopener">WhatsApp</a> o a <a href="mailto:hola@verdiodriver.com?subject=Seguridad%20de%20Verdio">hola@verdiodriver.com</a>. Contesta una persona, no un robot.</li>
+          </ul>
+          <ul data-l="en">
+            <li><b>See its permissions:</b> in Settings → Apps → Verdio → Permissions you'll see exactly what it asked for. Nothing more.</li>
+            <li><b>Switch it off anytime:</b> in Settings → Accessibility → Verdio, one tap turns it off and it stops reading right away.</li>
+            <li><b>Delete it, no strings:</b> if you uninstall it, Android erases what it saved on your phone. We don't keep any copy of your data.</li>
+            <li><b>Ask us:</b> message us on <a href="https://wa.me/14079010228?text=Hi%2C%20I%20have%20a%20question%20about%20Verdio%27s%20safety" target="_blank" rel="noopener">WhatsApp</a> or at <a href="mailto:hola@verdiodriver.com?subject=Verdio%20safety">hola@verdiodriver.com</a>. A person answers, not a bot.</li>
+          </ul>
+          <p class="small" data-l="es">Todo esto también está en nuestra <a href="privacidad.html">política de privacidad</a>.</p>
+          <p class="small" data-l="en">All of this is also in our <a href="privacidad.html">privacy policy</a>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -416,6 +542,8 @@ footer .wrap{display:grid;gap:8px}
       </div>
         <div class="only-android"><a class="btn" id="dl" data-goatcounter-click="descarga-apk" data-goatcounter-title="Descargar Verdio" href="https://github.com/bonelli2023/verdio-web/releases/latest/download/Verdio.apk"><span data-l="es">⬇ Descargar Verdio para Android</span><span data-l="en">⬇ Download Verdio for Android</span></a></div>
         <p class="small" data-l="es">Android 11 o más nuevo. Ábrelo desde el teléfono donde manejas.</p>
+        <p class="small only-android" data-l="es">🛡️ ¿Te da desconfianza? Es normal. <a href="#confianza">Aquí te explicamos todo lo que hace y lo que no hace</a>.</p>
+        <p class="small only-android" data-l="en">🛡️ Not sure you can trust it? That's fair. <a href="#confianza">Here's everything it does and doesn't do</a>.</p>
         <p class="small" data-l="en">Android 11 or newer. Open this page on the phone you drive with.</p>
         <div class="play-note only-android" id="probadores">
         <p data-l="es"><b>🧪 Prueba Verdio desde Google Play.</b> Estamos en la prueba cerrada de Google Play y buscamos choferes con Android que la tengan instalada 14 días. Mándanos el <b>Gmail de tu Play Store</b> y te enviamos el enlace para instalarla desde la tienda.</p>
@@ -512,8 +640,14 @@ footer .wrap{display:grid;gap:8px}
         <p data-l="es">No. Cada código va unido a un teléfono. Si cambias de teléfono, escríbenos con tu nuevo ID y te mandamos un código nuevo por el tiempo que te quede.</p>
         <p data-l="en">No. Each code is tied to one phone. If you switch phones, email us your new ID and we'll send a new code for the time you have left.</p></details>
       <details><summary><span data-l="es">¿Por qué no está en la Play Store?</span><span data-l="en">Why isn't it on the Play Store?</span></summary>
-        <p data-l="es">Por ahora la ofrecemos directo desde esta página. Así el precio es más bajo. Estamos preparando la versión para la Play Store.</p>
-        <p data-l="en">For now we offer it directly from this page, which keeps the price lower. A Play Store version is on the way.</p></details>
+        <p data-l="es">Ya está en la prueba cerrada de Google Play, el paso que Google exige antes de publicarla para todos. Mientras tanto la puedes bajar desde esta página, o anotarte como probador y recibirla desde la Play Store.</p>
+        <p data-l="en">It's already in Google Play's closed test, the step Google requires before releasing it to everyone. Until then you can download it from this page, or sign up as a tester and get it from the Play Store.</p></details>
+      <details><summary><span data-l="es">Android dice que el archivo puede ser dañino. ¿Lo es?</span><span data-l="en">Android says the file may be harmful. Is it?</span></summary>
+        <p data-l="es">No. Android muestra ese aviso con cualquier app que no viene de la Play Store. Verdio no pide contraseñas, no toca botones y no envía tus datos a ningún servidor. <a href="#confianza">Aquí está todo lo que hace</a>.</p>
+        <p data-l="en">No. Android shows that warning for any app that doesn't come from the Play Store. Verdio doesn't ask for passwords, doesn't tap buttons and doesn't send your data to any server. <a href="#confianza">Here's everything it does</a>.</p></details>
+      <details><summary><span data-l="es">¿Puedo quitarle los permisos o borrarla?</span><span data-l="en">Can I remove its permissions or delete it?</span></summary>
+        <p data-l="es">Sí, cuando quieras. En Ajustes → Accesibilidad la apagas con un toque, y si la desinstalas Android borra lo que guardó en tu teléfono. No hay contrato ni cobro automático en la prueba gratis.</p>
+        <p data-l="en">Yes, anytime. In Settings → Accessibility one tap turns it off, and if you uninstall it Android erases what it saved on your phone. No contract and no automatic charge during the free trial.</p></details>
     </div>
   </section>
   <section id="contacto">

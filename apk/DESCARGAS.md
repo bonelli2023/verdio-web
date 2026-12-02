@@ -20,3 +20,6 @@ GitHub cuenta las descargas de cada versión y el contador vuelve a 0 al subir o
 | 1.15.62 | 10 nov 2026 (9:10 pm) – 12 nov 2026 (3:15 pm) | 0 |
 
 **12 nov 2026, 3:15 pm:** la web pasa a la **1.15.66** después de un turno de Bonelli sin contratiempos.
+| 1.15.66 | 12 nov 2026 (3:15 pm) – 2 dic 2026 (9:20 am) | 2 |
+
+**2 dic 2026, 9:20 am:** la web pasa a la **2.4.11** (serie 2.x: dashboard nuevo, taxímetro, arreglos de lectura de Lyft y de esquinas). Bonelli la probó en la calle y dice que es estable.

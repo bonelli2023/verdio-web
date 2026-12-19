@@ -25,4 +25,10 @@ GitHub cuenta las descargas de cada versión y el contador vuelve a 0 al subir o
 **2 dic 2026, 9:20 am:** la web pasa a la **2.4.11** (serie 2.x: dashboard nuevo, taxímetro, arreglos de lectura de Lyft y de esquinas). Bonelli la probó en la calle y dice que es estable.
 
 **VirusTotal (2.4.11, 2 dic 2026):** 0/42 → https://www.virustotal.com/gui/file/764ab253130628aad26b453a61e611d019c424c1c22ba4ee6734710160790be2
+| 2.4.11 | 2 dic 2026 (9:20 am) – 19 dic 2026 (5:50 am) | 19 |
+
+**19 dic 2026, 5:50 am:** la web pasa a la **2.4.31** (Bonelli: "actualiza la web y Google Play a la última versión"). Probada en el laboratorio y en la calle del 18 dic (Disney) y en la pantalla de Probar el 19 dic (modo regreso y modo casa: rojo, verde y amarillo). Trae: regreso que solo cobra la diferencia en modo regreso/casa, millas por calle (OSRM), aeropuerto MCO por aerolínea, destinos mal ubicados descartados, $/h con centavos cerca de la meta.
+
+**Cambio de cómo se descarga (19 dic 2026):** GitHub ya no deja cambiar el archivo del "release" desde las sesiones de Claude. Bonelli eligió que el botón baje el archivo directo de la web: **https://verdiodriver.com/apk/Verdio.apk** (archivo `apk/Verdio.apk` del repositorio). Desde la 2.4.31 las descargas se cuentan con **GoatCounter** (clics en "descarga-apk" en verdiodriver.goatcounter.com), no con el contador de GitHub. El release viejo (2.4.11, 19 descargas) queda como está.
+
 ⚠️ Cada vez que cambie el APK de la web: subir el nuevo a VirusTotal y cambiar ese enlace en index.html (sección "¿Es segura?", nota bajo el botón y la pregunta del aviso de Android).

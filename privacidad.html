@@ -163,14 +163,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <main class="wrap doc" id="top">
 <div data-l="es">
   <p class="eyebrow" style="margin-top:40px">Política de privacidad</p>
-  <h1>Tu información se queda en tu teléfono.</h1>
-  <p class="date">Vigente desde el 3 de noviembre de 2026 (actualizada el 2 de diciembre) · App: Verdio (com.verdio.app en la web; com.verdiodriver.app en Google Play) · Desarrollador: Verdio Driver</p>
+  <h1>Tus ganancias, gastos y viajes se guardan en tu teléfono.</h1>
+  <p class="date">Vigente desde el 3 de noviembre de 2026 (actualizada el 21 de diciembre) · App: Verdio (com.verdio.app en la web; com.verdiodriver.app en Google Play) · Desarrollador: Verdio Driver</p>
 
   <div class="sum"><b>En resumen</b>
     <ul>
       <li>Verdio no tiene cuentas de usuario, ni servidor propio, ni publicidad, ni rastreadores.</li>
       <li>Lo que la app lee y calcula se guarda <b>solo en tu teléfono</b>.</li>
-      <li>No vendemos ni compartimos tus datos con nadie.</li>
+      <li>Para ubicar las ofertas y medir las millas, la app consulta direcciones y puntos del mapa en dos servicios: el buscador de direcciones de Google y <b>OSRM</b>. Lo explicamos en el punto 2.</li>
+      <li>No vendemos tus datos.</li>
       <li>Solo recibimos lo que tú decides mandarnos (un mensaje, un pago, un archivo).</li>
     </ul>
   </div>
@@ -185,6 +186,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <p>Verdio no envía tus datos a ningún servidor nuestro. Solo hay estas conexiones:</p>
   <ul>
     <li><b>Búsqueda de direcciones</b> del propio Android (Geocoder de Google): para ubicar en el mapa la dirección de entrega de una oferta o un lugar que escribas, el teléfono envía ese texto o unas coordenadas al servicio de Google.</li>
+    <li><b>Millas por calle (OSRM)</b>: para saber cuántas millas hay de verdad hasta tu zona, tu casa o el destino de una oferta, la app envía puntos del mapa a <b>OSRM</b> (router.project-osrm.org), un servicio de mapas con datos de OpenStreetMap que opera la asociación FOSSGIS. Los puntos son dónde estás, tu zona o tu casa, y la recogida y el destino de la oferta, redondeados a unos 100 metros. No envía tu nombre, tu ID ni tus ganancias. Ese servicio ve la dirección de internet (IP) de tu teléfono y guarda las consultas en su registro (<a href="https://map.project-osrm.org/about.html" rel="noopener">su información de privacidad</a>). Desde la versión 2.4.33 la app te pide permiso antes y puedes apagarlo en Ajustes, sección 9. Las versiones 2.4.29 a 2.4.32 ya lo hacían sin avisarlo, y esta política no lo decía hasta el 21 de diciembre de 2026.</li>
     <li><b>Hora real</b>: al abrir la app, consulta la hora en google.com para que los días de prueba y la fecha de vencimiento de tu código sean correctos. No envía datos personales.</li>
     <li><b>Google Play (solo la versión de Google Play)</b>: la app le pregunta a Google Play si tu suscripción está pagada y, si tocas Suscribirte, abre la ventana de pago de Google. Lo hace con tu cuenta de Google del teléfono; Verdio no ve tu tarjeta ni tus datos de pago.</li>
     <li><b>Mapas de parqueos</b>: para mostrarte parqueos cerca de una entrega, Verdio baja archivos con parqueos públicos desde nuestra página en GitHub y, si falta una zona, se la pide a los servidores públicos de OpenStreetMap (Overpass). Solo pide un cuadro del mapa alrededor del lugar; no envía tu nombre, tu ID ni tus ganancias.</li>
@@ -225,14 +227,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
 <div data-l="en">
   <p class="eyebrow" style="margin-top:40px">Privacy policy</p>
-  <h1>Your information stays on your phone.</h1>
-  <p class="date">Effective November 3, 2026 (updated December 2) · App: Verdio (com.verdio.app on the website; com.verdiodriver.app on Google Play) · Developer: Verdio Driver</p>
+  <h1>Your earnings, expenses and trips are stored on your phone.</h1>
+  <p class="date">Effective November 3, 2026 (updated December 21) · App: Verdio (com.verdio.app on the website; com.verdiodriver.app on Google Play) · Developer: Verdio Driver</p>
 
   <div class="sum"><b>In short</b>
     <ul>
       <li>Verdio has no user accounts, no server of its own, no ads and no trackers.</li>
       <li>What the app reads and calculates is stored <b>only on your phone</b>.</li>
-      <li>We don't sell or share your data with anyone.</li>
+      <li>To place offers and measure miles, the app looks up addresses and map points in two services: Google's address search and <b>OSRM</b>. Section 2 explains it.</li>
+      <li>We don't sell your data.</li>
       <li>We only receive what you choose to send us (a message, a payment, a file).</li>
     </ul>
   </div>
@@ -247,6 +250,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <p>Verdio doesn't send your data to any server of ours. These are the only connections:</p>
   <ul>
     <li><b>Address lookup</b> built into Android (Google's Geocoder): to place an offer's drop-off address or a place you type on the map, the phone sends that text or a set of coordinates to Google's service.</li>
+    <li><b>Road miles (OSRM)</b>: to know the real miles to your zone, your home or an offer's drop-off, the app sends map points to <b>OSRM</b> (router.project-osrm.org), a map service based on OpenStreetMap data and run by the FOSSGIS association. The points are where you are, your zone or home, and the offer's pickup and drop-off, rounded to about 100 meters. It doesn't send your name, your ID or your earnings. That service sees your phone's internet (IP) address and keeps the requests in its log (<a href="https://map.project-osrm.org/about.html" rel="noopener">its privacy information</a>). From version 2.4.33 the app asks you first, and you can turn it off in Settings, section 9. Versions 2.4.29 to 2.4.32 already did this without telling you, and this policy didn't mention it until December 21, 2026.</li>
     <li><b>Real time</b>: when you open the app, it checks the time at google.com so your trial days and your code's expiry date are correct. No personal data is sent.</li>
     <li><b>Google Play (Google Play version only)</b>: the app asks Google Play whether your subscription is paid and, if you tap Subscribe, opens Google's payment window. It uses the Google account on your phone; Verdio never sees your card or payment details.</li>
     <li><b>Parking maps</b>: to show you parking near a delivery, Verdio downloads files of public parking spots from our GitHub page and, if an area is missing, asks the public OpenStreetMap servers (Overpass) for it. It only asks for a map square around the place; it doesn't send your name, your ID or your earnings.</li>

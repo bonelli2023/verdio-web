@@ -111,6 +111,10 @@ html.ios .only-android{display:none!important}
 .chip.soon{border-style:dashed}
 @media (max-width:860px){.hero{grid-template-columns:1fr;gap:40px;padding-block:40px}}
 
+/* logo animado de la portada */
+.hside{display:grid;gap:16px;justify-items:center}
+.hlogo{display:block;width:100%;max-width:400px;aspect-ratio:16/9;height:auto;border-radius:26px;background:#0B1514;object-fit:cover}
+
 /* the offer card */
 .phone{background:var(--card-bg);color:var(--card-ink);border-radius:26px;padding:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);max-width:400px;width:100%;justify-self:center}
 .phone .tag{font:600 .7rem var(--mono);color:var(--card-muted);letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between}
@@ -302,6 +306,8 @@ footer .wrap{display:grid;gap:8px}
       </div>
     </div>
 
+    <div class="hside">
+    <video id="hlogo" class="hlogo" src="media/verdio-logo.mp4" poster="media/verdio-logo.jpg" width="640" height="360" muted playsinline preload="metadata" aria-label="Logo de Verdio / Verdio logo"></video>
     <div class="phone" aria-live="polite">
       <div class="tag"><span>Verdio</span><span data-l="es">ejemplo</span><span data-l="en">example</span></div>
       <div class="verdict" id="vBox">
@@ -316,6 +322,7 @@ footer .wrap{display:grid;gap:8px}
       </div>
       <p class="note" data-l="es">Ofertas de ejemplo con un costo de $0.35 por milla. Tú pones tus propios costos.</p>
       <p class="note" data-l="en">Example offers using a cost of $0.35 per mile. You set your own costs.</p>
+    </div>
     </div>
   </div>
 
@@ -735,6 +742,13 @@ footer .wrap{display:grid;gap:8px}
   }
   document.querySelectorAll('[data-ex]').forEach(function(b){b.addEventListener('click',function(){render(+b.dataset.ex)})});
   setLang(start);
+
+  // logo animado: corre una vez cada vez que entra en pantalla y se queda quieto al final
+  var hl=document.getElementById('hlogo');
+  if(hl&&'IntersectionObserver' in window&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){try{hl.currentTime=0;}catch(x){} var p=hl.play();if(p&&p.catch)p.catch(function(){});}else hl.pause();});},{threshold:0.5}).observe(hl);
+  }
 
   // video: arranca solo (sin sonido) cuando se ve; los capítulos saltan al momento
   var vid=document.getElementById('vid');

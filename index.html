@@ -307,7 +307,7 @@ footer .wrap{display:grid;gap:8px}
     </div>
 
     <div class="hside">
-    <video id="hlogo" class="hlogo" src="media/verdio-logo.mp4" poster="media/verdio-logo.jpg" width="640" height="360" muted playsinline preload="metadata" aria-label="Logo de Verdio / Verdio logo"></video>
+    <video id="hlogo" class="hlogo" src="media/verdio-logo.mp4?v=2" poster="media/verdio-logo.jpg" width="640" height="360" muted playsinline loop preload="metadata" aria-label="Logo de Verdio / Verdio logo"></video>
     <div class="phone" aria-live="polite">
       <div class="tag"><span>Verdio</span><span data-l="es">ejemplo</span><span data-l="en">example</span></div>
       <div class="verdict" id="vBox">
@@ -743,11 +743,12 @@ footer .wrap{display:grid;gap:8px}
   document.querySelectorAll('[data-ex]').forEach(function(b){b.addEventListener('click',function(){render(+b.dataset.ex)})});
   setLang(start);
 
-  // logo animado: corre una vez cada vez que entra en pantalla y se queda quieto al final
-  var hl=document.getElementById('hlogo');
+  // logo animado: movimiento continuo mientras está en pantalla; un toque lo pausa o lo sigue
+  var hl=document.getElementById('hlogo'), hlStop=false;
+  if(hl) hl.addEventListener('click',function(){ if(hl.paused){hlStop=false;var p=hl.play();if(p&&p.catch)p.catch(function(){});}else{hlStop=true;hl.pause();} });
   if(hl&&'IntersectionObserver' in window&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
     new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){try{hl.currentTime=0;}catch(x){} var p=hl.play();if(p&&p.catch)p.catch(function(){});}else hl.pause();});},{threshold:0.5}).observe(hl);
+      if(e.isIntersecting&&!hlStop){var p=hl.play();if(p&&p.catch)p.catch(function(){});}else hl.pause();});},{threshold:0.5}).observe(hl);
   }
 
   // video: arranca solo (sin sonido) cuando se ve; los capítulos saltan al momento
